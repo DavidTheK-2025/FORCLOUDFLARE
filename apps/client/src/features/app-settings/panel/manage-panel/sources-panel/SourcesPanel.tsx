@@ -3,6 +3,7 @@ import { IoCloudOutline, IoDownloadOutline } from 'react-icons/io5';
 import { getErrorMessage, ImportMap } from 'ontime-utils';
 
 import {
+  download as downloadExcel,
   getWorksheetNames as getWorksheetNamesExcel,
   importRundownPreview as importRundownPreviewExcel,
   upload as uploadExcel,
@@ -11,6 +12,7 @@ import { getWorksheetNames } from '../../../../../common/api/sheets';
 import { maybeAxiosError } from '../../../../../common/api/utils';
 import Button from '../../../../../common/components/buttons/Button';
 import * as Editor from '../../../../../common/components/editor-utils/EditorUtils';
+import useProjectData from '../../../../../common/hooks-query/useProjectData';
 import { validateExcelImport } from '../../../../../common/utils/uploadUtils';
 import * as Panel from '../../../panel-utils/PanelUtils';
 
@@ -68,6 +70,11 @@ export default function SourcesPanel() {
 
   const handleUpload = () => {
     fileInputRef.current?.click();
+  };
+
+  const projectTitle = useProjectData().data.title;
+  const handleDownload = async () => {
+    await downloadExcel(projectTitle);
   };
 
   const resetFlow = () => {
@@ -171,6 +178,14 @@ export default function SourcesPanel() {
               data-testid='file-input'
             />
             <div className={style.uploadSection}>
+              <div>
+                <Button variant='primary' onClick={handleDownload} loading={hasFile === 'loading'}>
+                  <IoDownloadOutline />
+                  Export in spreadsheet
+                </Button>
+                <Panel.Description>Create a .xlsx file</Panel.Description>
+              </div>
+              <Editor.Separator orientation='vertical' />
               <div>
                 <Button variant='primary' onClick={handleUpload} loading={hasFile === 'loading'}>
                   <IoDownloadOutline />

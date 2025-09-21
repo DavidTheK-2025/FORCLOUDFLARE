@@ -1,5 +1,9 @@
 import { CustomFieldKey, CustomFields, MaybeNumber } from 'ontime-types';
 import { checkRegex, customFieldLabelToKey, ImportMap } from 'ontime-utils';
+import xlsx from 'xlsx';
+import fs from 'fs';
+import { excelTemplateFiles } from '../../setup/index.js';
+import { isTest } from '../../setup/environment.js';
 
 /**
  * Receives an import map which contains custom field labels and a custom fields object
@@ -167,3 +171,48 @@ export function generateImportHandlers(importMap: ImportMap) {
 
   return { handlers, indexMap, sheetMetadata };
 }
+
+
+/**
+ * the content type of the rundown.templateInstructor.json
+ */
+export type configXlsxTemplate<Key = { [key in 'c' | 'r']: number }> =
+  { [key in "cue" | "title" | "colour" | "timeStart" | "timeEnd" | "duration" | "note" | "timerType" | "customFields"]: Key } &
+  { [key in "id" | "linkStart" | "countToEnd" | "endAction" | "warningTime" | "dangerTime" | "skip"]?: Key };
+
+/**
+ * change the size of the excel sheet
+ */
+export const changeMaxSizeOfExcel = (
+  worksheet: xlsx.WorkSheet,
+  config: { [key  in "c" | "r"]?: number } = {}
+): xlsx.WorkSheet =>  {
+  const currentMaxSize = xlsx.utils.decode_range(worksheet['!ref'] || 'A1:A1');
+  const newMaxSize = {
+    s: currentMaxSize.s,
+    e: { c: config.c ?? currentMaxSize.e.c, r: config.r ?? currentMaxSize.e.r }
+  };
+  worksheet['!ref'] = xlsx.utils.encode_range(newMaxSize);
+  return worksheet;
+}
+
+const contentOfConfigForXlsxWritingFile: configXlsxTemplate<string> = isTest ? {
+  cue: "B2",
+  title: "C2",
+  colour: "D2",
+  timeStart: "E2",
+  timeEnd: "F2",
+  duration: "G2",
+  note: "H2",
+  timerType: "I2",
+  customFields: "J2"
+} : JSON.parse(
+  fs.readFileSync(excelTemplateFiles.rundownXlsxTemplateConfig, { encoding: 'utf8' }),
+);
+
+/**
+ * the config for writing xlsx files
+ */
+export const configForXlsxWriting = Object.fromEntries(
+  Object.entries(contentOfConfigForXlsxWritingFile).map(([k, v]) => [k, xlsx.utils.decode_cell(v)]),
+) as configXlsxTemplate;

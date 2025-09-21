@@ -167,3 +167,18 @@ export const publicFiles = {
   /** path to translation readme file */
   translationReadme: join(publicDir.translationsDir, 'README.md'),
 } as const;
+
+/**
+ * The directory where excel templates are stored
+ */
+const excelTemplateDirectory = join(srcDirectory, isProduction ? "" : "..", 'excel-template');
+
+/**
+ * Paths to excel template resources
+ */
+export const excelTemplateFiles = {
+  /** path to excel template file */
+  rundownXlsxTemplate: join(excelTemplateDirectory, 'rundown.template.xlsx'),
+  /** path to excel template config file */
+  rundownXlsxTemplateConfig: join(excelTemplateDirectory, 'rundown.templateInstructor.json'),
+} as const;

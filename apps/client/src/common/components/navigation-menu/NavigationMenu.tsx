@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { IoClose, IoContract, IoExpand, IoLockClosedOutline, IoSwapVertical, IoEye } from 'react-icons/io5';
+import { IoClose, IoContract, IoExpand, IoEye,IoLockClosedOutline, IoSwapVertical } from 'react-icons/io5';
 import { useLocation } from 'react-router';
 import { Dialog } from '@base-ui-components/react/dialog';
 import { useDisclosure, useFullscreen } from '@mantine/hooks';
@@ -10,6 +10,7 @@ import { useClientStore } from '../../stores/clientStore';
 import { useViewOptionsStore } from '../../stores/viewOptions';
 import IconButton from '../buttons/IconButton';
 import { RenameClientModal } from '../client-modal/RenameClientModal';
+import Tooltip from '../tooltip/Tooltip';
 
 import ClientLink from './client-link/ClientLink';
 import EditorNavigation from './editor-navigation/EditorNavigation';
@@ -62,13 +63,18 @@ function NavigationMenu({ isOpen, onClose }: NavigationMenuProps) {
               <IoSwapVertical />
               {mirror && <span className={style.note}>Active</span>}
             </NavigationMenuItem>
-            {window.isSecureContext && (
-              <NavigationMenuItem active={keepAwake} onClick={() => toggleKeepAwake()}>
+            <Tooltip text='Requires a secure context (HTTPS)'>
+              <NavigationMenuItem
+                active={keepAwake}
+                disabled={!window.isSecureContext}
+                onClick={() => toggleKeepAwake()}
+              >
                 Keep Awake
                 <IoEye />
                 {keepAwake && <span className={style.note}>Active</span>}
               </NavigationMenuItem>
-            )}
+            </Tooltip>
+
             <NavigationMenuItem onClick={handlers.open}>Rename Client</NavigationMenuItem>
 
             <hr className={style.separator} />

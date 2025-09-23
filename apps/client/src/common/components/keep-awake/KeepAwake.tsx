@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+
 import { useViewOptionsStore } from '../../stores/viewOptions';
 
 /** @url https://developer.mozilla.org/en-US/docs/Web/API/WakeLock */

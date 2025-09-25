@@ -2,7 +2,7 @@
   "name": "ontime-server",
   "type": "module",
   "main": "src/index.ts",
-  "version": "4.0.0-beta.3",
+  "version": "4.0.0-beta.4",
   "exports": "./src/index.js",
   "dependencies": {
     "@googleapis/sheets": "^5.0.5",
@@ -20,7 +20,6 @@
     "ontime-utils": "workspace:*",
     "osc-min": "2.1.2",
     "sanitize-filename": "^1.6.3",
-    "steno": "^4.0.2",
     "ws": "^8.18.0",
     "xlsx": "^0.18.5"
   },

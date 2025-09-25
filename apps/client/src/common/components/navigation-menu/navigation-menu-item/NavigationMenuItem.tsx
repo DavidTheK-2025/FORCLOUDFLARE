@@ -7,19 +7,21 @@ import style from './NavigationMenuItem.module.scss';
 
 interface NavigationMenuItemProps {
   active?: boolean;
+  disabled?: boolean;
   className?: string;
   onClick: () => void;
 }
 
 export default function NavigationMenuItem({
   active,
+  disabled,
   className,
   children,
   onClick,
 }: PropsWithChildren<NavigationMenuItemProps>) {
   return (
     <div
-      className={cx([style.link, active && style.current, className])}
+      className={cx([style.link, active && style.current, disabled && style.disabled, className])}
       tabIndex={0}
       role='button'
       onClick={onClick}

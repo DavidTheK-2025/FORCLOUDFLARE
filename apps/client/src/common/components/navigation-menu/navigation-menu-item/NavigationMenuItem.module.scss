@@ -15,18 +15,23 @@
   transition-property: color;
   transition-duration: $transition-time-action;
 
-  &:hover {
+  &:hover:not(.disabled) {
     color: $ontime-color;
     background-color: $gray-1350;
   }
 
-  &:active {
+  &:active:not(.disabled) {
     background-color: $border-color-ondark;
   }
 
-  &:focus {
+  &:focus:not(.disabled) {
     outline: 2px solid $blue-500;
     background-color: $gray-1350;
+  }
+
+  &.disabled {
+    filter: brightness(70%);
+    cursor: not-allowed;
   }
 
   &.current {
